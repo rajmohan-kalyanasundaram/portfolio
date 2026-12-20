@@ -44,6 +44,7 @@ Open `data/data.js` in any text editor (Notepad is fine) and:
 * **Dates**: write as `"2026-08-18"` (year-month-day). For a current job use `to: null`.
 * **Counts** (17 publications, 8 patents, 5 FDPs) update automatically. The "12+ Years of teaching" number and "Teaching experience" line are typed by hand in `stats` and `about.facts`.
 * **Phone number**: left blank on purpose so it is not public. Fill `phone: "..."` if you want it shown.
+* **New optional sections** (hidden until filled): `metrics` (citations, h-index), `projects` (funded projects and consultancy), `awards`, `memberships`, `service` (reviewer, committee, convener roles) and `talks`. Research IDs (Google Scholar, ORCID, Scopus, Vidwan) go in `person.social`.
 * **Teaching section**: fill the `teaching: []` list with courses and a "Courses taught" section appears.
 
 Tip: after editing, open `index.html` in your browser to check. If the page is blank, there is a typing mistake in `data.js` (usually a missing comma or quote).
