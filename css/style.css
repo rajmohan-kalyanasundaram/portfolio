@@ -378,3 +378,26 @@ section[id], header[id] { scroll-margin-top: 72px; }
 .project-meta { margin-top: 6px; font-size: .9rem; color: var(--muted); }
 .project .tag { margin-top: 2px; }
 @media (max-width: 640px) { .project { flex-direction: column; gap: 10px; } }
+
+/* make the HTML "hidden" attribute always win over component display rules */
+[hidden] { display: none !important; }
+
+/* compact hero photo on phones and tablets, and show the full head */
+.portrait img { aspect-ratio: 9 / 10; object-position: 50% 0%; }
+@media (max-width: 860px) {
+  .hero { padding-top: 96px; }
+  .hero-grid { gap: 22px; }
+  .portrait { max-width: 132px; margin: 0 10px 10px 0; }
+  .portrait::before { inset: 10px -10px -10px 10px; }
+  .hero h1 { margin-top: 10px; }
+  .stats { margin-top: 40px; }
+}
+
+.portrait img { height: auto; }
+
+/* CV button: keep the label on one line, note underneath on small screens */
+@media (max-width: 640px) {
+  .cv-files, .cv-files .btn { width: 100%; }
+  .btn.light { flex-wrap: wrap; row-gap: 2px; padding: 12px 20px; }
+  .btn.light small { flex-basis: 100%; margin: 0 0 0 27px; }
+}
