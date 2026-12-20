@@ -401,3 +401,12 @@ section[id], header[id] { scroll-margin-top: 72px; }
   .btn.light { flex-wrap: wrap; row-gap: 2px; padding: 12px 20px; }
   .btn.light small { flex-basis: 100%; margin: 0 0 0 27px; }
 }
+
+/* even gold frame around the portrait (same gap on all four sides) */
+.portrait { margin: 14px; }
+.portrait::before { inset: -10px; border-radius: 8px; }
+.portrait img { border-radius: 4px; }
+@media (max-width: 860px) {
+  .portrait { margin: 12px; max-width: 132px; }
+  .portrait::before { inset: -8px; border-radius: 7px; }
+}
