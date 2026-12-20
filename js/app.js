@@ -34,6 +34,8 @@
     pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',
     linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13.500a2.500 2.500 0 0 1 5 0V16"/>',
     github: '<path d="M9 19c-5 1.500-5-2.500-7-3m14 6v-3.870a3.370 3.370 0 0 0-.940-2.610c3.140-.350 6.440-1.540 6.440-7A5.440 5.440 0 0 0 20 4.770 5.070 5.070 0 0 0 19.910 1S18.730.650 16 2.480a13.380 13.380 0 0 0-7 0C6.270.650 5.090 1 5.090 1A5.070 5.070 0 0 0 5 4.770a5.440 5.440 0 0 0-1.500 3.780c0 5.420 3.300 6.610 6.440 7A3.370 3.370 0 0 0 9 18.130V22"/>',
+    scholar: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+    orcid: '<circle cx="12" cy="12" r="9"/><path d="M9 8v8M12 8h1.500a3.500 3.500 0 0 1 0 8H12z"/>',
     link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
     download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -117,6 +119,7 @@
     opts = opts || {};
     counter += 1;
     if (opts.nav !== false) navItems.push({ id: id, label: label });
+    opts.alt = counter % 2 === 0;   // alternate background automatically, whatever sections are visible
     var head = el('div', { class: 'section-head reveal' },
       el('p', { class: 'kicker' }, el('span', { class: 'num', text: pad(counter) }), el('span', { text: label })),
       el('h2', { text: title }),
@@ -135,6 +138,9 @@
     if (kind === 'publications') return (D.publications || []).length;
     if (kind === 'patents') return (D.patents || []).length;
     if (kind === 'fdp') return (D.fdp || []).length;
+    if (kind === 'projects') return (D.projects || []).length;
+    if (kind === 'awards') return (D.awards || []).length;
+    if (kind === 'memberships') return (D.memberships || []).length;
     return '';
   }
 
@@ -262,7 +268,13 @@
     search.addEventListener('input', function () { state.q = search.value; draw(); });
     draw();
 
+    var M = D.metrics || {}, mItems = (M.items || []).filter(function (m) { return m.value !== '' && m.value != null; });
+    var metrics = mItems.length ? el('div', { class: 'metrics' },
+      el('div', { class: 'metric-row' }, mItems.map(function (m) { return el('div', { class: 'metric' }, el('b', { text: m.value }), el('span', { text: m.label })); })),
+      M.note ? el('p', { class: 'small muted', text: M.note }) : null) : null;
+
     var body = el('div', { class: 'reveal' },
+      metrics,
       el('div', { class: 'toolbar' }, chipBar, el('label', { class: 'search' }, icon('search'), search)),
       list,
       el('div', { class: 'list-foot' }, count, more));
@@ -313,6 +325,38 @@
         e.result ? el('p', { class: 'edu-result', text: e.result }) : null);
     }));
     return section('education', 'Education', 'Qualifications', body, { alt: true });
+  }
+
+  /* ======================================================================
+     PROJECTS  +  RECOGNITION & SERVICE (all optional, hidden when empty)
+     ====================================================================== */
+  function buildProjects() {
+    if (!has(D.projects)) return;
+    var body = el('ul', { class: 'projects reveal' }, D.projects.map(function (p) {
+      var meta = [p.role, p.agency, p.amount, p.period].filter(Boolean).join(' · ');
+      return el('li', { class: 'project' },
+        el('div', null, el('h3', { text: p.title }), meta ? el('p', { class: 'project-meta', text: meta }) : null),
+        p.status ? el('span', { class: 'tag', text: p.status }) : null);
+    }));
+    return section('projects', 'Projects', 'Funded projects & consultancy', body, { nav: false });
+  }
+  function buildRecognition() {
+    function group(title, items, map) {
+      if (!has(items)) return null;
+      return el('div', null, el('h3', { class: 'minor', text: title }),
+        el('ul', { class: 'plain' }, items.map(function (x) {
+          var m = map(x);
+          return el('li', null, el('p', { class: 'pl-title', text: m[0] }), m[1] ? el('p', { class: 'pl-org', text: m[1] }) : null, m[2] ? el('p', { class: 'pl-date', text: m[2] }) : null);
+        })));
+    }
+    var groups = [
+      group('Awards & honours', D.awards, function (x) { return [x.title, x.org, x.year]; }),
+      group('Memberships', D.memberships, function (x) { return [x.name, x.org, x.since ? 'Since ' + x.since : '']; }),
+      group('Academic service', D.service, function (x) { return [x.role, x.org, x.period]; }),
+      group('Invited talks', D.talks, function (x) { return [x.title, x.event, x.date]; })
+    ].filter(Boolean);
+    if (!groups.length) return;
+    return section('recognition', 'Recognition', 'Recognition & service', el('div', { class: 'two-col wide reveal' }, groups), { nav: false });
   }
 
   /* ======================================================================
@@ -428,7 +472,7 @@
      ====================================================================== */
   var hero = buildHero();
   buildAbout(); buildResearch(); buildPublications(); buildPatents();
-  buildExperience(); buildEducation(); buildSkills(); buildTeaching(); buildTraining();
+  buildExperience(); buildEducation(); buildProjects(); buildRecognition(); buildSkills(); buildTeaching(); buildTraining();
   var cv = buildCV();
   buildContact();
 
