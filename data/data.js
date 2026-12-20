@@ -43,12 +43,15 @@ window.PORTFOLIO = {
     phone: "",
 
     // Social / profile links. Add more lines if you like.
-    // icon can be: "linkedin", "github", "link"
+    // icon can be: "linkedin", "github", "scholar", "orcid", "link"
+    // Add your research IDs here (remove the // at the start of a line to use it).
     social: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/rajmohan-k-79114036", icon: "linkedin" },
       { label: "GitHub",   url: "https://github.com/rajmohan-kalyanasundaram",      icon: "github" }
-      // { label: "Google Scholar", url: "https://scholar.google.com/...", icon: "link" },
-      // { label: "ORCID",          url: "https://orcid.org/...",          icon: "link" },
+      // { label: "Google Scholar", url: "https://scholar.google.com/citations?user=...", icon: "scholar" },
+      // { label: "ORCID",          url: "https://orcid.org/0000-0000-0000-0000",         icon: "orcid" },
+      // { label: "Scopus",         url: "https://www.scopus.com/authid/detail.uri?authorId=...", icon: "link" },
+      // { label: "Vidwan",         url: "https://vidwan.inflibnet.ac.in/profile/...",    icon: "link" },
     ],
 
     // Spellings of YOUR name as they appear in author lists below.
@@ -266,6 +269,37 @@ window.PORTFOLIO = {
     { title: "CMOS Digital VLSI Design", org: "NPTEL", date: "January–March 2026 · 8-week course" },
     { title: "Analog Communication", org: "NPTEL", date: "July–October 2025 · 12-week course" }
   ],
+
+  /* ---------- Research metrics (optional) ----------
+     Shown above the publication list. Items with an empty value stay hidden,
+     so fill in only what you have (copy from Google Scholar / Scopus).          */
+  metrics: {
+    note: "",                              // example: "Google Scholar, December 2026"
+    items: [
+      { label: "Citations",        value: "" },
+      { label: "h-index",          value: "" },
+      { label: "i10-index",        value: "" },
+      { label: "Scopus documents", value: "" }
+    ]
+  },
+
+  /* ---------- Funded projects & consultancy (optional) ----------
+     Example:
+     { title: "Low-power FPGA accelerator for ...", agency: "AICTE / ANRF / Industry",
+       role: "Principal Investigator", amount: "₹5.0 lakh", period: "2026–2028", status: "Ongoing" }
+     status can be "Ongoing", "Completed" or "Submitted".                        */
+  projects: [],
+
+  /* ---------- Recognition & service (all optional) ---------- */
+  // { title: "Best Paper Award", org: "Conference name", year: "2026" }
+  awards: [],
+  // { name: "Senior Member / Member", org: "IEEE / IETE / ISTE", since: "2026" }
+  memberships: [],
+  // Reviewer, editorial board, session chair, convener, NBA/NAAC/IQAC coordinator ...
+  // { role: "Reviewer", org: "Journal / body name", period: "2025 – present" }
+  service: [],
+  // { title: "Talk title", event: "Event / institution", date: "March 2026" }
+  talks: [],
 
   /* ---------- Teaching (optional) ----------
      Add courses you teach, for example:
