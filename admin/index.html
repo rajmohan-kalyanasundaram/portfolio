@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <strong class="bar-title">Portfolio admin</strong>
+    <span id="status" class="status" aria-live="polite">Loaded</span>
+    <div class="bar-actions">
+      <button class="btn" type="button" id="btnPreview">Preview</button>
+      <button class="btn" type="button" id="btnDownload">Download data.js</button>
+      <button class="btn primary" type="button" id="btnSave">Save to GitHub</button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <nav id="tabs" class="tabs" aria-label="Sections"></nav>
+  <main id="panel" class="panel"></main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<!-- Your current content is read from ../data/data.js -->
+<script src="../data/data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

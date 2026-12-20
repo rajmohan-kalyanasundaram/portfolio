@@ -2,33 +2,61 @@
 
 Live website: https://rajmohan-kalyanasundaram.github.io/portfolio/
 
-Made with Portfolio Generator. Design code: `timeline.ocean.fresh.burger.calm`
+## The one rule
 
-## What's in this folder
+**To change anything on the website, use the admin page (easiest) or edit only `data/data.js`.**
+Everything else is website code and never needs to be touched.
 
-| File | What it is |
-|---|---|
-| `index.html` | The whole one-page website |
-| `css/style.css` | Colours, fonts, layout and animations |
-| `js/main.js` | Menu, dark mode, scroll effects, contact form |
-| `assets/img/profile.jpg` | Profile photo |
-| `assets/resume/Dr_K_Rajmohan_CV.pdf` | Full academic CV with all publications |
-| `assets/resume/Dr_K_Rajmohan_CV_Summary.pdf` | Two-page summary CV |
+## Admin page (update from the front end)
 
-| `404.html` | Friendly page for broken links |
+Open **https://rajmohan-kalyanasundaram.github.io/portfolio/admin/** (not linked from the site, hidden from search engines).
 
-## Publish it free on GitHub Pages
+1. **Connect to GitHub (one time)**: follow the on-screen steps to make a fine-grained token with *Contents: Read and write* for the `portfolio` repository, paste it in, press *Test connection*.
+2. Pick a section on the left and edit. Use *+ Add*, *↑ ↓* and *Delete* for lists such as publications and patents.
+3. **CV & photo** tab: choose a new PDF (File → Save as PDF in Word first) or a new photo.
+4. *Preview* shows your unsaved edits in a new tab. *Save to GitHub* publishes; the live site updates in 1–2 minutes.
+5. No token? Use *Download data.js* and upload that file into the `data/` folder on GitHub.
 
-1. Create a **public** repository named `portfolio`.
-2. Click **uploading an existing file** and upload everything in this folder. `index.html` must sit at the top level.
-3. Click **Commit changes**.
-4. Go to **Settings → Pages**, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
-5. After 1–2 minutes your site is live at https://rajmohan-kalyanasundaram.github.io/portfolio/
+Safety notes: the token stays in your browser only (ticked "remember" = saved on that device, otherwise cleared when the tab closes). Without the token nobody can change your site, even if they find the admin page. If the token is ever lost or shared, delete it in GitHub → Settings → Developer settings and make a new one. Unsaved edits are kept as a draft in your browser if the tab closes.
 
-## Updating later
+## What is in this folder
 
-1. Open Portfolio Generator and use **Import backup** with your saved `portfolio-data-….json` file.
-2. Edit your details, then download a new ZIP from Step 4.
-3. In this repository click **Add file → Upload files**, drop in the new files (same names replace the old ones) and **Commit changes**.
+| File | What it is | Do I edit it? |
+|---|---|---|
+| `admin/` | The admin page (forms that edit `data/data.js`) | No |
+| `data/data.js` | **All your content**: name, about, research, publications, patents, experience, education, skills, FDPs, contact, CV link | **Yes — only this** |
+| `assets/img/profile.jpg` | Your photo | Replace the file (keep the same name) |
+| `assets/resume/Dr_K_Rajmohan_CV.pdf` | Your CV (from the latest resume) | Replace the file (keep the same name) |
+| `index.html` | Page shell | No |
+| `css/style.css` | Colours, fonts, layout | No |
+| `js/app.js` | Builds the page from `data/data.js` | No |
+| `404.html` | Page shown for broken links | No |
 
-Tip: keep your backup JSON file private. It is not part of this website.
+## How to update your data
+
+Open `data/data.js` in any text editor (Notepad is fine) and:
+
+* **Change text**: edit only what is inside the "quotation marks".
+* **Add a publication**: copy one whole `{ ... },` block inside `publications: [ ... ]`, paste it below, change the text. Order does not matter; the site sorts newest first. Use `type: "journal"`, `"conference"` or `"chapter"`.
+* **Add a patent / FDP / certification**: same idea, copy one line, paste, edit.
+* **Remove something**: delete the whole `{ ... },` block.
+* **Hide a section**: make its list empty, for example `patents: [],`.
+* **Dates**: write as `"2026-08-18"` (year-month-day). For a current job use `to: null`.
+* **Counts** (17 publications, 8 patents, 5 FDPs) update automatically. The "12+ Years of teaching" number and "Teaching experience" line are typed by hand in `stats` and `about.facts`.
+* **Phone number**: left blank on purpose so it is not public. Fill `phone: "..."` if you want it shown.
+* **Teaching section**: fill the `teaching: []` list with courses and a "Courses taught" section appears.
+
+Tip: after editing, open `index.html` in your browser to check. If the page is blank, there is a typing mistake in `data.js` (usually a missing comma or quote).
+
+## Publish on GitHub Pages (free)
+
+1. Open your `portfolio` repository on GitHub.
+2. Click **Add file → Upload files** and drag in everything from this folder (keep the folders). Same file names replace the old ones.
+3. Click **Commit changes**. The live site refreshes in 1–2 minutes.
+
+Later updates: change `data/data.js` on your computer and upload just that one file, or click the file in GitHub, press the pencil icon, edit and commit.
+
+## Optional
+
+* The link preview used by WhatsApp/LinkedIn is read from the `<head>` of `index.html` (`og:title`, `og:description`). Change those two lines if your title or role changes.
+* If the website address ever changes, update it in `index.html` (canonical and `og:url`) and `404.html`.
