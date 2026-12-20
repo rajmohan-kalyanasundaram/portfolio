@@ -133,8 +133,8 @@
   var LN = function (k, label, extra) { var o = T(k, label, extra); o.type = 'lines'; return o; };
 
   var TYPES = [['journal', 'Journal'], ['conference', 'Conference'], ['chapter', 'Book chapter']];
-  var ICONS = [['link', 'Generic link'], ['linkedin', 'LinkedIn'], ['github', 'GitHub']];
-  var AUTO = [['', 'I will type the number'], ['publications', 'Count my publications'], ['patents', 'Count my patents'], ['fdp', 'Count my FDPs']];
+  var ICONS = [['link', 'Generic link'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['scholar', 'Google Scholar'], ['orcid', 'ORCID']];
+  var AUTO = [['', 'I will type the number'], ['publications', 'Count my publications'], ['patents', 'Count my patents'], ['fdp', 'Count my FDPs'], ['projects', 'Count my projects'], ['awards', 'Count my awards'], ['memberships', 'Count my memberships']];
   var DATE_HINT = 'Format: YYYY-MM-DD, for example 2026-08-18';
 
   var SECTIONS = [
@@ -148,7 +148,7 @@
       TA('tagline', 'Tagline under your name', { rows: 3 }),
       LN('interests', 'Interest tags (one per line)'),
       LN('authorAliases', 'Your name as written in author lists (one per line)', { hint: 'These spellings are shown in bold in publications.' }),
-      { k: 'social', type: 'list', label: 'Profile links', noun: 'link', blank: { label: '', url: '', icon: 'link' },
+      { k: 'social', type: 'list', label: 'Profile links', noun: 'link', hint: 'Add your research IDs here: Google Scholar, ORCID, Scopus, Vidwan, ResearchGate.', blank: { label: '', url: '', icon: 'link' },
         itemLabel: function (x) { return x.label; }, itemSub: function (x) { return x.url; },
         fields: [T('label', 'Label'), T('url', 'Web address (https://…)'), { k: 'icon', label: 'Icon', type: 'select', options: ICONS }] }] },
     { id: 'stats', title: 'Home-screen numbers', intro: 'The four figures under your photo.', fields: [
@@ -174,6 +174,32 @@
         fields: [{ k: 'type', label: 'Type', type: 'select', options: TYPES }, T('year', 'Year', { type: 'number' }),
           TA('title', 'Title', { rows: 2 }), TA('authors', 'Authors', { rows: 2, hint: 'Separate with commas.' }),
           T('venue', 'Journal / conference name', { wide: true }), T('details', 'Extra details (volume, pages, date, place) optional', { wide: true })] }] },
+    { id: 'metrics', title: 'Research metrics', obj: 'metrics', intro: 'Shown above your publication list. Empty values stay hidden.', fields: [
+      T('note', 'Source and date', { placeholder: 'Google Scholar, December 2026', wide: true }),
+      { k: 'items', type: 'list', label: 'Metrics', noun: 'metric', blank: { label: '', value: '' },
+        itemLabel: function (x) { return x.label; }, itemSub: function (x) { return x.value; },
+        fields: [T('label', 'Name'), T('value', 'Value', { placeholder: '120' })] }] },
+    { id: 'projects', title: 'Funded projects', intro: 'Research grants and consultancy. The section appears on the website once you add one.', fields: [
+      { k: 'projects', type: 'list', label: 'Projects', noun: 'project',
+        blank: { title: '', agency: '', role: '', amount: '', period: '', status: 'Ongoing' },
+        itemLabel: function (x) { return x.title; }, itemSub: function (x) { return x.status; },
+        fields: [TA('title', 'Project title', { rows: 2 }), T('agency', 'Funding agency / company'),
+          T('role', 'Your role', { placeholder: 'Principal Investigator' }), T('amount', 'Amount (optional)', { placeholder: '₹5.0 lakh' }),
+          T('period', 'Period', { placeholder: '2026–2028' }),
+          { k: 'status', label: 'Status', type: 'select', options: [['Ongoing', 'Ongoing'], ['Completed', 'Completed'], ['Submitted', 'Submitted']] }] }] },
+    { id: 'recognition', title: 'Recognition & service', intro: 'Awards, memberships, reviewer and committee roles, invited talks. Each group appears once it has an item.', fields: [
+      { k: 'awards', type: 'list', label: 'Awards & honours', noun: 'award', blank: { title: '', org: '', year: '' },
+        itemLabel: function (x) { return x.title; }, itemSub: function (x) { return x.year; },
+        fields: [T('title', 'Award'), T('org', 'Awarded by'), T('year', 'Year')] },
+      { k: 'memberships', type: 'list', label: 'Professional memberships', noun: 'membership', blank: { name: '', org: '', since: '' },
+        itemLabel: function (x) { return x.name; }, itemSub: function (x) { return x.org; },
+        fields: [T('name', 'Membership type'), T('org', 'Body', { placeholder: 'IEEE / IETE / ISTE' }), T('since', 'Since (year)')] },
+      { k: 'service', type: 'list', label: 'Academic service', noun: 'role', blank: { role: '', org: '', period: '' },
+        itemLabel: function (x) { return x.role; }, itemSub: function (x) { return x.org; },
+        fields: [T('role', 'Role', { placeholder: 'Reviewer / NBA coordinator / Convener' }), T('org', 'Journal / committee / event'), T('period', 'Period')] },
+      { k: 'talks', type: 'list', label: 'Invited talks', noun: 'talk', blank: { title: '', event: '', date: '' },
+        itemLabel: function (x) { return x.title; }, itemSub: function (x) { return x.date; },
+        fields: [T('title', 'Talk title'), T('event', 'Event / institution'), T('date', 'Date')] }] },
     { id: 'patents', title: 'Patents', fields: [
       { k: 'patents', type: 'list', label: 'Patent publications', noun: 'patent', blank: { title: '', date: '' },
         itemLabel: function (x) { return x.title; }, itemSub: function (x) { return x.date; },
